@@ -1,0 +1,7 @@
+node_modules/
+npm-debug.log*
+.DS_Store
+ios/App/App/build/
+ios/App/App/output/
+ios/App/DerivedData/
+ios/App/xcuserdata/

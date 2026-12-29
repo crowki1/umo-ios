@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Вкладка выгружена</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: #0e1016; color: #e8e8f0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+    .card {
+      width: min(520px, calc(100% - 48px));
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      text-align: center;
+    }
+    .mark {
+      width: 44px; height: 44px; margin: 0 auto 18px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      background: rgba(168,85,247,.12);
+      color: #c4a7f7;
+    }
+    .mark svg { width: 22px; height: 22px; }
+    h1 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+    p { margin: 0 0 20px; color: #9e9aae; font-size: 13px; line-height: 1.5; word-break: break-all; }
+    .title { color: #d7d4e4; font-weight: 500; }
+    button {
+      border: 1px solid rgba(255,255,255,.12);
+      background: #2a2440; color: #f4f1ff;
+      border-radius: 10px; padding: 10px 18px;
+      font-size: 13px; cursor: pointer;
+    }
+    button:hover { background: #342c50; }
+    body.theme-light { background: #f3f3f7; color: #191922; }
+    body.theme-light .card { background: #fff; border-color: rgba(0,0,0,.08); }
+    body.theme-light p { color: #666470; }
+    body.theme-light .title { color: #33313d; }
+    body.theme-light button { background: #eeeafa; color: #201d2e; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+      </svg>
+    </div>
+    <h1>Вкладка выгружена из памяти</h1>
+    <p class="title" id="page-title">—</p>
+    <p>Страница будет загружена заново при возврате. Позиция прокрутки будет восстановлена.</p>
+    <button id="restore" type="button">Вернуть вкладку</button>
+  </div>
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var url = params.get('url') || '';
+        var title = params.get('title') || url || '';
+        document.getElementById('page-title').textContent = title;
+        document.getElementById('restore').onclick = function () {
+          if (url) location.href = url;
+        };
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

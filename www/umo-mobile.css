@@ -1,0 +1,489 @@
+/* ============================================================
+   Umo Browser — мобильный интерфейс
+   Раскладка кнопок как в Яндекс Браузере:
+   сверху — омнибокс + меню, снизу — навигация и вкладки.
+   Стиль Umo: Liquid Glass (стекло, градиентный акцент).
+   ============================================================ */
+
+:root {
+  --umo-safe-top: 0px;
+  --umo-safe-bottom: 0px;
+  --umo-safe-left: 0px;
+  --umo-safe-right: 0px;
+  --umo-omnibox-h: 52px;
+  --umo-bottom-h: 54px;
+}
+
+@media (max-width: 900px) {
+
+  body {
+    padding-top: var(--umo-safe-top);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* ==========================================================
+     ВЕРХ: таб-бар скрыт, остаётся омнибокс (URL + меню)
+     ========================================================== */
+  .titlebar { display: none !important; }
+
+  .toolbar {
+    height: var(--umo-omnibox-h) !important;
+    padding: 0 8px !important;
+    gap: 6px;
+    align-items: center;
+    flex-shrink: 0;
+    /* Омнибокс во всю ширину, как в Яндекс Браузере */
+    background: transparent !important;
+  }
+
+  /* Верхние кнопки навигации переезжают вниз — здесь скрываем */
+  #btn-back, #btn-forward, #btn-home, #btn-reload,
+  #btn-readlater, #btn-passwords, #btn-profile,
+  #btn-translate, .security-icon, .toolbar-right { display: none !important; }
+
+  /* Омнибокс — «пилюля» по центру */
+  .url-wrap {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    border-radius: 21px !important;
+    display: flex;
+    align-items: center;
+  }
+  #url-bar {
+    font-size: 15px !important;
+    height: 42px !important;
+    padding-left: 34px !important;
+    padding-right: 38px !important;
+    border-radius: 21px !important;
+  }
+  .url-favicon { left: 11px; width: 16px; height: 16px; }
+  .url-star { width: 34px; height: 34px; right: 4px; }
+
+  /* ==========================================================
+     НИЗ: панель навигации
+     ========================================================== */
+  body.umo-has-bottom-bar .webview-container {
+    margin-bottom: calc(var(--umo-bottom-h) + var(--umo-safe-bottom));
+  }
+
+  /* ==========================================================
+     Попапы — мобильные размеры
+     ========================================================== */
+  .menu-popup {
+    min-width: 0 !important;
+    width: min(320px, calc(100vw - 16px)) !important;
+    max-height: 68vh;
+    z-index: 5000 !important;
+    pointer-events: auto !important;
+  }
+  .menu-item { padding: 12px 14px !important; font-size: 14px; min-height: 44px; }
+  .tab-context { width: min(280px, calc(100vw - 16px)) !important; }
+  .history-popup { width: min(320px, calc(100vw - 16px)) !important; }
+  .url-suggest { left: 8px !important; right: 8px !important; width: auto !important; }
+  .url-suggest-item { padding: 12px 12px !important; font-size: 14px; }
+  .palette { margin-top: 24px !important; width: calc(100vw - 20px) !important; }
+  .pw-bubble { left: 8px; right: 8px; width: auto; top: calc(var(--umo-safe-top) + 96px); }
+  .findbar {
+    left: 8px; right: 8px;
+    top: calc(var(--umo-safe-top) + 58px);
+  }
+  .findbar input { flex: 1; width: auto !important; height: 32px; font-size: 13px; }
+  .modal { width: calc(100vw - 20px) !important; max-height: 78vh; }
+  .modal-body { max-height: 58vh; }
+  .cookies-modal { width: calc(100vw - 20px) !important; max-height: 78vh; }
+  .toast-center { left: 10px; right: 10px; max-width: none; }
+  .dl-panel, .dl-bubble { width: calc(100vw - 20px) !important; right: 10px !important; }
+
+  .toolbar, .menu-popup, .tab-context, .history-popup,
+  .modal, .palette, .bookmarks-bar {
+    -webkit-user-select: none; user-select: none;
+  }
+  .menu-item, .nav-btn, .toolbar-icon-btn, .modal-btn, .palette-item {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ============================================================
+   НИЖНЯЯ ПАНЕЛЬ (Яндекс-стиль)
+   ============================================================ */
+.umo-bottom-actions {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1200;
+  align-items: center;
+  justify-content: space-around;
+  height: calc(var(--umo-bottom-h) + var(--umo-safe-bottom));
+  padding: 0 6px var(--umo-safe-bottom);
+  background: rgba(16, 17, 24, 0.86);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@media (max-width: 900px) {
+  .umo-bottom-actions { display: flex; }
+}
+body.theme-light .umo-bottom-actions {
+  background: rgba(252, 252, 255, 0.9);
+  border-top-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Скрытие панелей при скролле вниз (как в Яндекс Браузере) */
+body.umo-bars-hidden .umo-bottom-actions { transform: translateY(100%); }
+body.umo-bars-hidden .toolbar { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+.toolbar { transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.2s ease; }
+
+.umo-ba-btn {
+  flex: 1;
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: none;
+  background: transparent;
+  color: #b9b9c6;
+  border-radius: 12px;
+  font-size: 10px;
+  font-family: inherit;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+body.theme-light .umo-ba-btn { color: #5a5a66; }
+.umo-ba-btn:active { background: rgba(255, 255, 255, 0.08); }
+.umo-ba-btn.active { color: #a855f7; }
+.umo-ba-btn:disabled { opacity: 0.32; }
+.umo-ba-btn svg { width: 22px; height: 22px; }
+
+.umo-ba-count {
+  position: absolute;
+  top: 2px;
+  right: calc(50% - 22px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.45);
+}
+
+.umo-password-save-popup {
+  position: fixed;
+  z-index: 6200;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--umo-safe-bottom) + var(--umo-bottom-h) + 10px);
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  color: #f5f4fb;
+  background: rgba(31, 31, 39, .96);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.4);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.umo-password-save-popup > span { overflow: hidden; color: #aaa9b5; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.umo-password-save-popup > div { display: flex; justify-content: flex-end; gap: 8px; margin-top: 5px; }
+.umo-password-save-popup button { min-height: 38px; padding: 0 13px; color: inherit; background: #41414a; border: 0; border-radius: 10px; font: inherit; }
+.umo-password-save-popup button.primary { color: white; background: linear-gradient(135deg,#a855f7,#e13783); }
+.umo-password-save-popup button:disabled { opacity: .55; }
+
+/* ============================================================
+   Клавиатура: панель поднимается над ней, омнибокс остаётся сверху
+   ============================================================ */
+body.umo-kb-open .umo-bottom-actions {
+  transform: translateY(calc(-1 * var(--umo-kb, 0px))) !important;
+}
+body.umo-kb-open .webview-container {
+  margin-bottom: calc(var(--umo-bottom-h) + var(--umo-kb, 0px));
+}
+/* При открытой клавиатуре подсказки адресной строки не уезжают под неё */
+body.umo-kb-open .url-suggest {
+  max-height: calc(100vh - var(--umo-kb, 0px) - 140px) !important;
+}
+
+/* ============================================================
+   Лист вкладок (bottom sheet, как в Яндекс Браузере)
+   ============================================================ */
+.umo-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.umo-sheet-overlay.open { opacity: 1; }
+
+.umo-sheet {
+  width: 100%;
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px calc(10px + var(--umo-safe-bottom));
+  border-radius: 24px 24px 0 0;
+  background: rgba(20, 21, 28, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: none;
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.6);
+  transform: translateY(28px);
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.umo-sheet-overlay.open .umo-sheet { transform: translateY(0); }
+body.theme-light .umo-sheet {
+  background: rgba(250, 250, 253, 0.97);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.umo-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 6px 10px;
+  flex-shrink: 0;
+}
+.umo-sheet-title { font-size: 16px; font-weight: 700; color: #f2f2f7; }
+body.theme-light .umo-sheet-title { color: #1c1c1e; }
+.umo-sheet-close {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #d0d0da;
+  cursor: pointer;
+}
+body.theme-light .umo-sheet-close { background: rgba(0,0,0,0.05); color: #4a4a52; }
+
+.umo-sheet-list {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-height: 0;
+}
+.umo-sheet-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.umo-sheet-row:active { background: rgba(255, 255, 255, 0.07); }
+.umo-sheet-row.active {
+  background: rgba(168, 85, 247, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(168, 85, 247, 0.35);
+}
+.umo-sheet-fav { width: 20px; height: 20px; border-radius: 5px; flex-shrink: 0; }
+.umo-sheet-txt { flex: 1; min-width: 0; }
+.umo-sheet-row-title {
+  font-size: 14px; font-weight: 600; color: #f2f2f7;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body.theme-light .umo-sheet-row-title { color: #1c1c1e; }
+.umo-sheet-row-url {
+  font-size: 11.5px; color: #83839a; margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.umo-sheet-row-close {
+  width: 32px; height: 32px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 9px;
+  background: transparent; color: #83839a;
+  cursor: pointer;
+}
+.umo-sheet-row-close:active { background: rgba(255,255,255,0.1); color: #fff; }
+.umo-sheet-empty { padding: 24px 12px; text-align: center; color: #83839a; font-size: 13px; }
+.umo-sheet-add {
+  flex-shrink: 0;
+  margin-top: 8px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: #c4a5ff;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.umo-sheet-add:active { background: rgba(168, 85, 247, 0.18); }
+body.theme-light .umo-sheet-add {
+  border-color: rgba(0, 0, 0, 0.15);
+  background: rgba(168, 85, 247, 0.07);
+  color: #7c3aed;
+}
+
+/* ============================================================
+   Анимации ПК-версии, усиленные для тача
+   ============================================================ */
+@media (max-width: 900px) {
+  /* Меню: та же анимация menuPop, но крупнее и мягче */
+  .menu-popup.open { animation: umoMenuPop 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+  @keyframes umoMenuPop {
+    from { opacity: 0; transform: scale(0.9) translateY(-8px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  /* Вкладки: отклик на нажатие */
+  .umo-ba-btn:active { transform: scale(0.92); transition: transform 0.08s ease; }
+  .umo-sheet-row:active { transform: scale(0.985); }
+  .umo-sheet-add:active { transform: scale(0.98); }
+  /* Омнибокс: фокус с подсветкой акцента (Liquid Glass) */
+  #url-bar:focus {
+    box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.35),
+                0 8px 28px rgba(124, 58, 237, 0.25);
+  }
+  .url-wrap:focus-within {
+    background: rgba(168, 85, 247, 0.10) !important;
+  }
+  /* Тосты — с выездом снизу над панелью */
+  .toast-center { bottom: calc(var(--umo-bottom-h) + var(--umo-safe-bottom) + 10px) !important; }
+}
+
+/* Плавная прокрутка вкладок */
+.tabbar { scroll-behavior: smooth; }
+.umo-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.umo-sheet-overlay.open { opacity: 1; }
+
+.umo-sheet {
+  width: 100%;
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px calc(10px + var(--umo-safe-bottom));
+  border-radius: 24px 24px 0 0;
+  background: rgba(20, 21, 28, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: none;
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.6);
+  transform: translateY(28px);
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.umo-sheet-overlay.open .umo-sheet { transform: translateY(0); }
+body.theme-light .umo-sheet {
+  background: rgba(250, 250, 253, 0.97);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.umo-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 6px 10px;
+  flex-shrink: 0;
+}
+.umo-sheet-title { font-size: 16px; font-weight: 700; color: #f2f2f7; }
+body.theme-light .umo-sheet-title { color: #1c1c1e; }
+.umo-sheet-close {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #d0d0da;
+  cursor: pointer;
+}
+body.theme-light .umo-sheet-close { background: rgba(0,0,0,0.05); color: #4a4a52; }
+
+.umo-sheet-list {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-height: 0;
+}
+.umo-sheet-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.umo-sheet-row:active { background: rgba(255, 255, 255, 0.07); }
+.umo-sheet-row.active {
+  background: rgba(168, 85, 247, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(168, 85, 247, 0.35);
+}
+.umo-sheet-fav { width: 20px; height: 20px; border-radius: 5px; flex-shrink: 0; }
+.umo-sheet-txt { flex: 1; min-width: 0; }
+.umo-sheet-row-title {
+  font-size: 14px; font-weight: 600; color: #f2f2f7;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body.theme-light .umo-sheet-row-title { color: #1c1c1e; }
+.umo-sheet-row-url {
+  font-size: 11.5px; color: #83839a; margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.umo-sheet-row-close {
+  width: 32px; height: 32px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 9px;
+  background: transparent; color: #83839a;
+  cursor: pointer;
+}
+.umo-sheet-row-close:active { background: rgba(255,255,255,0.1); color: #fff; }
+.umo-sheet-empty { padding: 24px 12px; text-align: center; color: #83839a; font-size: 13px; }
+.umo-sheet-add {
+  flex-shrink: 0;
+  margin-top: 8px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: #c4a5ff;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.umo-sheet-add:active { background: rgba(168, 85, 247, 0.18); }
+body.theme-light .umo-sheet-add {
+  border-color: rgba(0, 0, 0, 0.15);
+  background: rgba(168, 85, 247, 0.07);
+  color: #7c3aed;
+}

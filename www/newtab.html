@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Новая вкладка</title>
+<link rel="stylesheet" href="newtab.css?v=4">
+</head>
+<body>
+  <div class="bg" id="bg"></div>
+  <div class="bg-blur" id="bg-blur"></div>
+  <div class="overlay"></div>
+
+  <div class="huge-logo" id="huge-logo">UMO</div>
+
+  <div class="center">
+    <div class="ntp-zone ntp-zone-top" data-position-zone="top"></div>
+    <div class="ntp-zone ntp-zone-center" data-position-zone="center">
+      <div class="clock-group" id="clock-group">
+        <div class="brand">
+          <span class="dot"></span>
+          <span>Umo Browser</span>
+        </div>
+        <div class="clock" id="clock">--:--</div>
+        <div class="date" id="date">&nbsp;</div>
+      </div>
+      <form class="search" id="search-form" autocomplete="off">
+        <div class="search-box">
+          <svg class="search-mag" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.3-4.3"></path>
+          </svg>
+          <input type="text" id="search-input" placeholder="Поиск или адрес сайта" autofocus>
+          <button type="button" id="search-engine" title="Поиск">G</button>
+        </div>
+        <div class="search-sug" id="search-sug"></div>
+      </form>
+      <div class="tiles" id="tiles"></div>
+    </div>
+    <div class="ntp-zone ntp-zone-bottom" data-position-zone="bottom"></div>
+  </div>
+
+  <div class="newtab-context" id="newtab-context">
+    <div class="ctx-item" data-action="wallpaper">Сменить фон</div>
+    <div class="ctx-item" data-action="upload">Загрузить свой фон</div>
+    <div class="ctx-item" data-action="abstract">Следующая абстрактная тема</div>
+    <div class="ctx-item" data-action="dark-wall">Тёмный фон (без обоев)</div>
+    <div class="ctx-item" data-action="live-wallpaper">Живые обои</div>
+    <button class="ctx-item ntp-view-menu" type="button" data-action="view">Вид новой вкладки</button>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item" data-action="reset-wallpaper">Сбросить фон</div>
+    <div class="ctx-item" data-action="settings">Настройки</div>
+  </div>
+
+  <section class="ntp-view" id="ntp-view" aria-labelledby="ntp-view-title" hidden>
+    <header>
+      <h2 id="ntp-view-title">Вид новой вкладки</h2>
+      <button id="ntp-view-close" type="button" aria-label="Закрыть">×</button>
+    </header>
+    <label>Часы и дата <input type="checkbox" role="switch" data-view="clock" checked></label>
+    <label>Положение часов
+      <select data-view="clockPosition"><option value="top">Сверху</option><option value="center" selected>По центру</option><option value="bottom">Снизу</option></select>
+    </label>
+    <label>Поисковая строка <input type="checkbox" role="switch" data-view="search" checked></label>
+    <label>Положение поиска
+      <select data-view="searchPosition"><option value="top">Сверху</option><option value="center" selected>По центру</option><option value="bottom">Снизу</option></select>
+    </label>
+    <label>Табло <input type="checkbox" role="switch" data-view="tiles" checked></label>
+    <label>Размер плиток
+      <select data-view="tileSize"><option value="small">Маленькие</option><option value="medium" selected>Средние</option><option value="large">Большие</option></select>
+    </label>
+    <label>Ширина табло
+      <select data-view="tileWidth"><option value="narrow">Узкая</option><option value="normal" selected>Обычная</option><option value="wide">Широкая</option></select>
+    </label>
+    <label>Положение табло
+      <select data-view="tilePosition"><option value="top">Сверху</option><option value="center" selected>По центру</option><option value="bottom">Снизу</option></select>
+    </label>
+    <button id="ntp-view-reset" type="button">Вернуть стандартный вид</button>
+  </section>
+
+  <script src="gif-player.js"></script>
+  <script src="newtab.js?v=4"></script>
+</body>
+</html>

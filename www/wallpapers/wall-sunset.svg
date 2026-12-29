@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241b4e"/><stop offset="0.45" stop-color="#7b3f6e"/><stop offset="0.75" stop-color="#e2705a"/><stop offset="1" stop-color="#f4a261"/></linearGradient>
+<filter id="sglow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="45"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<circle cx="960" cy="770" r="130" fill="#ffcf87" filter="url(#sglow)" opacity="0.85"/>
+<circle cx="960" cy="770" r="88" fill="#ffe3ae"/>
+<g fill="#5b2a5e" opacity="0.55">
+<rect x="240" y="360" width="560" height="14" rx="7"/>
+<rect x="1120" y="300" width="480" height="12" rx="6"/>
+<rect x="1340" y="430" width="420" height="16" rx="8"/>
+<rect x="120" y="480" width="420" height="12" rx="6"/>
+</g>
+<rect y="820" width="1920" height="260" fill="#221541"/>
+<g opacity="0.5">
+<rect x="820" y="850" width="280" height="10" rx="5" fill="#ffb37a"/>
+<rect x="740" y="890" width="440" height="8" rx="4" fill="#f2926a" opacity="0.8"/>
+<rect x="640" y="935" width="640" height="7" rx="3.5" fill="#e2705a" opacity="0.6"/>
+<rect x="780" y="985" width="360" height="6" rx="3" fill="#d95f52" opacity="0.5"/>
+</g>
+</svg>

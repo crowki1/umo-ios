@@ -1,0 +1,8 @@
+{
+  "appId": "com.umo.browser.ios",
+  "appName": "Umo Browser",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never"
+  }
+}

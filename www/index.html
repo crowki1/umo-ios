@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Umo Browser</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="passwords.css">
+<link rel="stylesheet" href="umo-mobile.css">
+</head>
+<body class="theme-dark liquid-glass-enabled umo-polish">
+
+  <div class="liquid-glass-bg" aria-hidden="true">
+    <div class="lg-blob lg-blob-1"></div>
+    <div class="lg-blob lg-blob-2"></div>
+    <div class="lg-blob lg-blob-3"></div>
+    <div class="lg-blob lg-blob-4"></div>
+  </div>
+
+  <svg class="liquid-glass-filters" aria-hidden="true" focusable="false">
+    <filter id="umo-glass-refraction" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="1" seed="7" result="glass-map" />
+      <feGaussianBlur in="glass-map" stdDeviation="7" result="soft-map" />
+      <feDisplacementMap in="SourceGraphic" in2="soft-map" scale="12" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <!-- ВЕРХ — КАК В ХРОМЕ: вкладки + кнопки окна -->
+  <div class="titlebar">
+    <div class="tabbar-wrap">
+      <div class="tabbar" id="tabbar" role="tablist" aria-label="Вкладки"></div>
+      <button class="newtab-btn" id="btn-tab-new" title="Новая вкладка" aria-label="Новая вкладка" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14"/>
+          <path d="M5 12h14"/>
+        </svg>
+      </button>
+    </div>
+    <div class="titlebar-drag"></div>
+    <div class="titlebar-buttons">
+      <button class="tb-btn tb-btn-menu" id="btn-menu" title="Меню" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/>
+        </svg>
+      </button>
+      <button class="tb-btn" id="btn-min" title="Свернуть" type="button">–</button>
+      <button class="tb-btn" id="btn-max" title="Развернуть" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/></svg></button>
+      <button class="tb-btn tb-btn-close" id="btn-close" title="Закрыть" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="tb-left">
+    <button class="nav-btn" id="btn-back" title="Назад" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button class="nav-btn" id="btn-forward" title="Вперёд" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <button class="nav-btn" id="btn-reload" title="Обновить" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+    </button>
+    <button class="nav-btn" id="btn-home" title="Домой" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.2 12 3l9 7.2"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M10 21v-6h4v6"/></svg>
+    </button>
+
+  <button class="security-icon" id="security" title="Информация о сайте" aria-label="Информация о сайте" aria-haspopup="dialog" aria-expanded="false" type="button">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+  </button>
+    </div>
+
+    <div class="url-wrap">
+      <img class="url-favicon" id="url-favicon" alt="" style="display:none;">
+      <input type="text" id="url-bar" placeholder="Введите запрос или адрес" spellcheck="false" autocomplete="off">
+      <button class="url-star" id="btn-translate" title="Перевести страницу" type="button" style="display:none;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+      </button>
+      <button class="url-star" id="url-star" title="Добавить в закладки" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.8 6.3.8-4.7 4.4 1.2 6.2L12 17.2 6.5 20.2l1.2-6.2L3 9.6l6.3-.8z"/></svg>
+      </button>
+      <div class="url-suggest" id="url-suggest"></div>
+      <span class="url-zoom" id="url-zoom"></span>
+      <div class="url-progress" id="url-progress" aria-hidden="true"><i></i></div>
+    </div>
+
+    <div class="toolbar-right">
+      <button class="toolbar-icon-btn ext-toolbar-btn" id="btn-extensions" title="Расширения" aria-label="Расширения" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8h4.5V5.5a1.6 1.6 0 0 1 3.2 0V8H16v3.2h2.4a1.6 1.6 0 0 1 0 3.2H16V20H4z"/>
+        </svg>
+        <span class="dl-badge" id="ext-badge"></span>
+      </button>
+      <div class="toolbar-ext-icons" id="toolbar-ext-icons"></div>
+      <button class="toolbar-icon-btn" id="btn-external" title="Открыть в браузере (Ctrl+Shift+E)" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h6v6"/>
+          <path d="M10 14 21 3"/>
+          <path d="M18 13.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5.5"/>
+        </svg>
+      </button>
+      <button class="toolbar-icon-btn" id="btn-readlater" title="Прочитать позже" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+          <path d="M12 7v5l4 2"/>
+        </svg>
+      </button>
+      <button class="toolbar-icon-btn" id="btn-passwords" title="Пароли" type="button" style="display:none;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 17.4a2 2 0 0 0-.6 1.4V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></button>
+      <button class="toolbar-icon-btn" id="btn-downloads" title="Загрузки" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/>
+          <path d="m7 10 5 5 5-5"/>
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        </svg>
+        <span class="dl-badge" id="dl-badge"></span>
+      </button>
+      <button class="toolbar-icon-btn" id="btn-profile" title="Профиль и аккаунты" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </button>
+    </div>
+
+  <div class="page-progress" id="page-progress"><i></i></div>
+  </div>
+
+  <!-- FIND -->
+  <div class="findbar" id="findbar">
+    <input type="text" id="find-input" placeholder="Найти на странице">
+    <span class="find-counter" id="find-counter">0/0</span>
+    <button class="find-btn" id="find-prev" title="Предыдущий" type="button">▲</button>
+    <button class="find-btn" id="find-next" title="Следующий" type="button">▼</button>
+    <button class="find-btn" id="find-close" title="Закрыть" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+
+  <!-- BOOKMARKS BAR -->
+  <div class="bookmarks-bar" id="bookmarks-bar"></div>
+
+  <div class="webview-container" id="container"></div>
+
+  <div class="menu-popup" id="menu-popup"></div>
+  <div class="tab-context" id="tab-context"></div>
+  <div class="history-popup" id="history-popup"></div>
+
+  <!-- Command palette -->
+  <div class="palette-overlay" id="palette-overlay">
+    <div class="palette">
+      <input type="text" id="palette-input" placeholder="Введите команду, вкладку, закладку, историю..." autocomplete="off">
+      <div class="palette-list" id="palette-list"></div>
+    </div>
+  </div>
+
+  <!-- QR-код -->
+  <div class="qr-overlay" id="qr-overlay">
+    <div class="qr-modal">
+      <div class="qr-title">QR-код страницы</div>
+      <div class="qr-canvas-wrap">
+        <canvas id="qr-canvas" width="280" height="280"></canvas>
+      </div>
+      <div class="qr-actions">
+        <button class="modal-btn" id="qr-save" type="button">Скачать PNG</button>
+        <button class="modal-btn" id="qr-close" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Мини-переводчик -->
+  <div class="mini-translate" id="mini-translate">
+    <div class="mt-close" id="mt-close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <div class="mt-src" id="mt-src"></div>
+    <div class="mt-out" id="mt-out">Перевод...</div>
+  </div>
+
+  <!-- Тосты -->
+  <div class="toast-center" id="toast-center"></div>
+
+  <!-- Менеджер cookies -->
+  <div class="cookies-overlay" id="cookies-overlay">
+    <div class="cookies-modal">
+      <div class="cookies-title">Cookies и данные сайтов</div>
+      <div class="cookies-tabs" id="cookies-tabs">
+        <button class="cookies-tab active" id="cookies-tab-cookies" type="button">Cookies</button>
+        <button class="cookies-tab" id="cookies-tab-data" type="button">Данные сайтов</button>
+      </div>
+      <div class="cookies-body" id="cookies-body"></div>
+      <div class="cookies-body" id="site-data-body" style="display:none;"></div>
+      <div class="cookies-footer">
+        <button class="modal-btn" id="cookies-perms" type="button">Разрешения сайтов</button>
+        <button class="modal-btn" id="cookies-refresh" type="button">Обновить</button>
+        <button class="modal-btn" id="cookies-clear" type="button">Очистить всё</button>
+        <button class="modal-btn" id="cookies-close" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Диалог разрешения (карточка как в Chrome) -->
+  <div class="perm-overlay" id="perm-overlay">
+    <div class="perm-modal" role="dialog" aria-modal="true" aria-labelledby="perm-title" aria-describedby="perm-body" tabindex="-1">
+      <button class="perm-close" id="perm-close" type="button" title="Закрыть" aria-label="Закрыть">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="perm-head">
+        <div class="perm-icon" id="perm-icon" aria-hidden="true"></div>
+        <div class="perm-title" id="perm-title">Запрос разрешения</div>
+      </div>
+      <div class="perm-body" id="perm-body"></div>
+      <div class="perm-actions">
+        <button class="perm-btn perm-btn-allow" id="perm-allow" type="button">Разрешить</button>
+        <button class="perm-btn perm-btn-deny" id="perm-deny" type="button">Блокировать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button class="modal-btn" id="modal-close" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="umo-shim.js"></script>
+  <script src="liquid-glass.js"></script>
+  <script src="gif-player.js"></script>
+  <script src="shortcuts.js"></script>
+  <script src="passwords.js"></script>
+  <script src="app.js"></script>
+  <script src="umo-mobile.js"></script>
+</body>
+</html>
